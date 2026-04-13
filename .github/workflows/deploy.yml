@@ -8,6 +8,9 @@ on:
   workflow_dispatch:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   check_submodule:
     outputs:
@@ -18,6 +21,7 @@ jobs:
         with:
           fetch-depth: 1
           submodules: true
+          persist-credentials: false
       - name: Get submodule commit SHA
         id: get_submodule_sha
         run: |
@@ -33,6 +37,7 @@ jobs:
         with:
           fetch-depth: 1
           submodules: true
+          persist-credentials: false
 
       - name: Cache box build
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
@@ -45,7 +50,9 @@ jobs:
 
       - name: Debug cache hit
         run: |
-          echo "Cache hit: ${{ steps.cache-box.outputs.cache-hit }}"
+          echo "Cache hit: ${STEPS_CACHE_BOX_OUTPUTS_CACHE_HIT}"
+        env:
+          STEPS_CACHE_BOX_OUTPUTS_CACHE_HIT: ${{ steps.cache-box.outputs.cache-hit }}
 
       - name: Setup packer
         if: ${{ steps.cache-box.outputs.cache-hit != 'true' }}
@@ -75,6 +82,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Cache box build
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
