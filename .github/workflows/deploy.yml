@@ -14,7 +14,7 @@ jobs:
       submodule_sha: ${{ steps.get_submodule_sha.outputs.submodule_sha }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 1
           submodules: true
@@ -29,13 +29,13 @@ jobs:
     needs: check_submodule
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 1
           submodules: true
 
       - name: Cache box build
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: cache-box
         with:
           path: |
@@ -49,7 +49,7 @@ jobs:
 
       - name: Setup packer
         if: ${{ steps.cache-box.outputs.cache-hit != 'true' }}
-        uses: hashicorp/setup-packer@v3
+        uses: hashicorp/setup-packer@1aa358be5cf73883762b302a3a03abd66e75b232 # v3.1.0
         with:
           version: latest
 
@@ -72,12 +72,12 @@ jobs:
       - box_builer
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           fetch-depth: 1
 
       - name: Cache box build
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         id: cache-box
         with:
           path: |
@@ -125,7 +125,7 @@ jobs:
         working-directory: ./provision
         run: sudo vagrant up
 
-      - uses: opentofu/setup-opentofu@v1
+      - uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1.0.8
         with:
           tofu_version: 1.11.1
 
@@ -138,7 +138,7 @@ jobs:
       #   run: tofu apply -auto-approve
 
       - name: Setup golang
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@4a3601121dd01d1626a1e23e37211e3254c1c06c # v6.4.0
         with:
           go-version-file: "./test/go.mod"
 
